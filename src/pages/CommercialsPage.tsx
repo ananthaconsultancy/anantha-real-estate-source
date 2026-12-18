@@ -11,13 +11,13 @@ import { stockImages } from "@/data/stockImages";
 
 const expansionBrands = [
   ["bsh.svg", "BSH Home Appliances"],
-  ["lenskart.png", "Lenskart"],
-  ["franchise-india.jpg", "Franchise India"],
+  ["lenskart.png", "Lenskart", "wordmark"],
+  ["franchise-india.jpg", "Franchise India", "wordmark"],
   ["prestige.png", "Prestige Home Appliances"],
   ["kothari.png", "Kothari Jewellers"],
   ["garden-vareli.jpg", "Garden Vareli"],
-  ["three-oclock.png", "Three O’Clock Café"],
-  ["oswal-chemicals.png", "Oswal Chemicals"],
+  ["three-oclock.png", "Three O’Clock Café", "cafe"],
+  ["oswal-chemicals.png", "Oswal Chemicals", "oswal"],
 ] as const;
 
 const types = [{ icon: Building2, title: "Office spaces", text: "Space for teams, practices and growing businesses." }, { icon: Store, title: "Retail", text: "Street-facing and customer-focused opportunities." }, { icon: Warehouse, title: "Warehouses", text: "Storage and logistics requirements." }, { icon: Factory, title: "Industrial", text: "Operational sites and industrial requirements." }, { icon: Landmark, title: "Commercial land", text: "Land with a business use case in mind." }];
@@ -55,10 +55,10 @@ const CommercialsPage = () => {
         </h2>
         <LogoCloud
           className="mx-auto max-w-5xl"
-          logos={expansionBrands.map(([file, name]) => ({
+          logos={expansionBrands.map(([file, name, fit]) => ({
             src: `/expansion-logos/${file}`,
             alt: name,
-            cropPadding: file === "three-oclock.png",
+            fit,
           }))}
         />
       </div>

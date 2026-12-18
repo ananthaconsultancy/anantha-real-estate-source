@@ -2,7 +2,22 @@ import type { ComponentProps } from "react";
 import { PlusIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type Logo = { src: string; alt: string; cropPadding?: boolean };
+const logoFits = {
+  cafe: {
+    frame: "aspect-[6/5] w-20 md:w-28",
+    image: "left-1/2 w-[360%]",
+  },
+  wordmark: {
+    frame: "aspect-[3/1] w-28 md:w-40",
+    image: "left-1/2 w-full",
+  },
+  oswal: {
+    frame: "aspect-[3/2] w-24 md:w-36",
+    image: "left-[44%] w-[125%]",
+  },
+};
+
+type Logo = { src: string; alt: string; fit?: keyof typeof logoFits };
 
 type LogoCloudProps = ComponentProps<"ul"> & {
   logos: Logo[];
@@ -29,7 +44,8 @@ export function LogoCloud({ logos, className, ...props }: LogoCloudProps) {
         >
           <span className={cn(
             "flex min-w-0 max-w-full items-center justify-center",
-            logo.cropPadding && "relative aspect-[6/5] w-20 overflow-hidden md:w-28",
+            logo.fit && "relative overflow-hidden",
+            logo.fit && logoFits[logo.fit].frame,
           )}>
             <img
               src={logo.src}
@@ -38,8 +54,8 @@ export function LogoCloud({ logos, className, ...props }: LogoCloudProps) {
               decoding="async"
               className={cn(
                 "block select-none object-contain",
-                logo.cropPadding
-                  ? "absolute left-1/2 top-1/2 h-auto w-[360%] max-w-none -translate-x-1/2 -translate-y-1/2"
+                logo.fit
+                  ? cn("absolute top-1/2 h-auto max-w-none -translate-x-1/2 -translate-y-1/2", logoFits[logo.fit].image)
                   : "h-12 w-auto max-w-full md:h-16",
               )}
             />
