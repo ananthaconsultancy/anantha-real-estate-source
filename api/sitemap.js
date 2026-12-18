@@ -2,7 +2,7 @@ import { neon } from "@neondatabase/serverless";
 
 const SITE = "https://www.anantharealestate.in";
 const staticRoutes = [
-  "/", "/about", "/services", "/properties",
+  "/", "/about", "/services", "/commercials", "/properties",
   "/properties/plots", "/properties/apartments", "/properties/villas",
   "/properties/commercial", "/properties/land", "/projects",
   "/property-intelligence", "/portfolio", "/property-consultation",

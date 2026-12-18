@@ -10,8 +10,10 @@ if (!fs.existsSync(baseFile)) {
 }
 
 const baseHtml = fs.readFileSync(baseFile, "utf8");
+const commercials = JSON.parse(fs.readFileSync(new URL("../src/data/commercials.json", import.meta.url), "utf8"));
 
 const routes = [
+  ["/commercials", commercials.title, commercials.description, commercials.heading, commercials.intro],
   ["/", "Real Estate in Nellore | Anantha Real Estate", "Buy, sell and invest in plots, homes and commercial property in Nellore with Anantha Real Estate's local expertise and end-to-end support.", "Real Estate in Nellore", "Discover residential, plotted development and commercial real estate opportunities in Nellore with local guidance from Anantha Real Estate."],
   ["/about", "About Anantha Real Estate | Nellore", "Learn about Anantha Real Estate, a Nellore-focused property consultancy helping buyers, sellers and investors with local market guidance.", "About Anantha Real Estate", "Anantha Real Estate is a Nellore-focused property consultancy built around local knowledge, transparent guidance and end-to-end support."],
   ["/services", "Real Estate Services in Nellore | Anantha Real Estate", "Explore property buying, selling, investment, commercial real estate and transaction support services from Anantha Real Estate in Nellore.", "Real Estate Services in Nellore", "Explore support for property search, sales, investment, commercial real estate and transaction coordination across Nellore."],
@@ -51,7 +53,8 @@ function makeSnapshot(route, title, description, h1, intro) {
     .map(([href, label]) => `<a href="${href}">${escapeHtml(label)}</a>`)
     .join(" · ");
 
-  const schema = JSON.stringify({
+  const isCommercials = route === "/commercials";
+  const pageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: title,
@@ -62,9 +65,32 @@ function makeSnapshot(route, title, description, h1, intro) {
       name: "Anantha Real Estate",
       url: site,
     },
-  }).replace(/</g, "\\u003c");
+  };
+  const commercialBreadcrumbs = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site },
+      { "@type": "ListItem", position: 2, name: "Anantha Commercials", item: canonical },
+    ],
+  };
+  const schema = JSON.stringify(isCommercials ? {
+    "@context": "https://schema.org",
+    "@graph": [pageSchema, commercials.service, commercialBreadcrumbs],
+  } : pageSchema).replace(/</g, "\\u003c");
 
-  const snapshot = `<main data-prerendered-seo="true" style="max-width:1120px;margin:0 auto;padding:96px 24px 48px;font-family:Arial,sans-serif;color:#171717"><p style="margin:0 0 12px;font-size:14px">Anantha Real Estate · Nellore</p><h1 style="font-size:42px;line-height:1.1;margin:0 0 18px">${escapeHtml(h1)}</h1><p style="font-size:18px;line-height:1.7;max-width:780px">${escapeHtml(intro)}</p><nav aria-label="Primary" style="margin-top:28px;font-size:15px;line-height:2">${links}</nav></main>`;
+  const commercialContent = isCommercials ? `
+    <section>
+      <h2>${escapeHtml(commercials.expansionHeading)}</h2>
+      <p>${escapeHtml(commercials.expansionIntro)}</p>
+      <ol>${commercials.steps.map(({ title, text }) => `<li><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></li>`).join("")}</ol>
+      <p><a href="/contact?project=commercial-requirement">Discuss your expansion</a> · <a href="/properties/commercial">Browse commercial property in Nellore</a></p>
+    </section>
+    <section>
+      <h2>Commercial property FAQs</h2>
+      ${commercials.questions.map(({ question, answer }) => `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join("")}
+    </section>` : "";
+
+  const snapshot = `<main data-prerendered-seo="true" style="max-width:1120px;margin:0 auto;padding:96px 24px 48px;font-family:Arial,sans-serif;color:#171717"><p style="margin:0 0 12px;font-size:14px">Anantha Real Estate · Nellore</p><h1 style="font-size:42px;line-height:1.1;margin:0 0 18px">${escapeHtml(h1)}</h1><p style="font-size:18px;line-height:1.7;max-width:780px">${escapeHtml(intro)}</p><nav aria-label="Primary" style="margin-top:28px;font-size:15px;line-height:2">${links}</nav>${commercialContent}</main>`;
 
   let html = baseHtml
     .replace(/<title>.*?<\/title>/s, `<title>${escapeHtml(title)}</title>`)
@@ -75,6 +101,11 @@ function makeSnapshot(route, title, description, h1, intro) {
     .replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/i, `<meta name="twitter:description" content="${escapeHtml(description)}" />`)
     .replace("</head>", `    <link rel="canonical" href="${canonical}" />\n    <meta property="og:url" content="${canonical}" />\n    <script type="application/ld+json">${schema}</script>\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${snapshot}</div>`);
+
+  if (isCommercials) {
+    // Helmet replaces these tags when the React route mounts or changes.
+    html = html.replace(/<(link rel="canonical"|meta (?:name="(?:description|robots|twitter:[^"]+)"|property="og:[^"]+")|script type="application\/ld\+json")/g, '<$1 data-rh="true"');
+  }
 
   return html;
 }

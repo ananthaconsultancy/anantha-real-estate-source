@@ -1,0 +1,27 @@
+{
+  "title": "Commercial Property in Nellore | Anantha Commercials",
+  "description": "Find offices, retail space, warehouses, industrial property and commercial land in Nellore. Get local site selection support from Anantha Commercials.",
+  "heading": "Commercial Real Estate in Nellore",
+  "intro": "Find the right location for your next office, shop, warehouse or industrial site with Anantha Commercials, the commercial property division of Anantha Real Estate.",
+  "expansionHeading": "How we help businesses expand in Nellore",
+  "expansionIntro": "A second store, a new office and a distribution warehouse each need a different kind of location. We start with your operating requirements, then help you compare spaces, arrange site visits and work through the practical details before you commit.",
+  "steps": [
+    { "title": "Define the requirement", "text": "Share your preferred locations, floor area, budget, timeline and whether you need to lease or buy." },
+    { "title": "Compare sites in person", "text": "Assess visibility, customer access and parking for retail, or loading access, road connections and utilities for warehouse and industrial use." },
+    { "title": "Coordinate the next steps", "text": "Discuss commercial terms and identify the property documents, permitted use and approvals to verify before signing." }
+  ],
+  "questions": [
+    { "question": "What commercial properties can you help me find in Nellore?", "answer": "We help businesses look for offices, retail and showroom space, warehouses, industrial premises and commercial land. Options depend on availability and your requirements." },
+    { "question": "Can you help with both leasing and buying?", "answer": "Yes. Tell us whether you plan to lease, buy or compare the two. We can help you shortlist properties and discuss the practical differences for your business." },
+    { "question": "What information should I share before a site search?", "answer": "Tell us your business activity, preferred localities, space and access requirements, budget and target opening date. Mention any needs such as frontage, parking, loading access or power capacity." }
+  ],
+  "service": {
+    "@type": "Service",
+    "@id": "https://www.anantharealestate.in/commercials#service",
+    "name": "Anantha Commercials",
+    "serviceType": "Commercial property search and business expansion support",
+    "url": "https://www.anantharealestate.in/commercials",
+    "areaServed": { "@type": "City", "name": "Nellore" },
+    "provider": { "@id": "https://www.anantharealestate.in/#business", "@type": "RealEstateAgent", "name": "Anantha Real Estate" }
+  }
+}

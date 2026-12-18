@@ -19,6 +19,7 @@ const getBreadcrumbName = (path: string) => {
   const names: Record<string, string> = {
     about: "About",
     services: "Services",
+    commercials: "Anantha Commercials",
     portfolio: "Portfolio",
     projects: "Projects",
     properties: "Properties",

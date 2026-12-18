@@ -6,7 +6,7 @@ const root = process.cwd();
 const today = new Date().toISOString().slice(0, 10);
 
 const staticRoutes = [
-  "/", "/about", "/services", "/properties",
+  "/", "/about", "/services", "/commercials", "/properties",
   "/properties/plots", "/properties/apartments", "/properties/villas",
   "/properties/commercial", "/properties/land", "/projects",
   "/property-intelligence", "/portfolio", "/property-consultation",

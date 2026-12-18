@@ -21,6 +21,10 @@
       "destination": "/prerender/services.html"
     },
     {
+      "source": "/commercials",
+      "destination": "/prerender/commercials.html"
+    },
+    {
       "source": "/portfolio",
       "destination": "/prerender/portfolio.html"
     },
