@@ -20,6 +20,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import Testimonials from "@/components/Testimonials";
+import BusinessExpansionLogos from "@/components/BusinessExpansionLogos";
 import { propertyCategories } from "@/data/properties";
 import { usePublicProperties } from "@/hooks/usePublicProperties";
 import { projects } from "@/data/projects";
@@ -204,6 +205,8 @@ const HomePageV2 = () => {
         <section className="bg-gradient-to-r from-[#1e126f] via-[#4d26b7] to-[#2387ef] text-white"><div className="container mx-auto px-4 py-12 md:py-14"><div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-9"><h2 className="text-3xl font-semibold">Why Choose Anantha?</h2><p className="text-sm text-white/80">Your Real Estate Partner, Always</p></div><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">{whyItems.map(({ icon: Icon, title, text }) => <div key={title} className="text-center"><div className="mx-auto grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-white/10"><Icon size={22} /></div><h3 className="mt-4 font-bold">{title}</h3><p className="mt-1 text-xs leading-5 text-white/70">{text}</p></div>)}</div></div></section>
 
         <section className="py-16 md:py-20 bg-white"><div className="container mx-auto px-4"><div className="flex items-end justify-between gap-4 mb-8"><div><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#4324a5]">Projects</p><h2 className="mt-2 text-3xl md:text-4xl font-black text-[#151a3d]">Featured Projects</h2></div><Link to="/projects" className="text-sm font-bold text-[#4324a5]">View All Projects</Link></div><div className="grid md:grid-cols-2 gap-6">{projects.slice(0, 2).map((project, index) => <Link key={project.slug} to={project.marketingPath} className="group grid sm:grid-cols-[1fr_1.2fr] overflow-hidden rounded-2xl border border-[#e3e8f5] bg-white shadow-sm"><img src={index === 0 ? stockImages.land : stockImages.villaPool} alt={project.name} className="h-full min-h-[220px] w-full object-cover transition-transform duration-500 group-hover:scale-105" /><div className="p-6 flex flex-col justify-center"><p className="text-xs uppercase tracking-wider font-bold text-[#4a29a8]">{project.projectType}</p><h3 className="mt-2 text-2xl font-black text-[#171c42]">{project.name}</h3><p className="mt-2 text-sm text-slate-500">{project.location}</p><p className="mt-4 text-sm leading-6 text-slate-600 line-clamp-3">{project.description}</p></div></Link>)}</div></div></section>
+
+        <BusinessExpansionLogos />
 
         <Testimonials />
 
