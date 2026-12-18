@@ -4,24 +4,36 @@ import { cn } from "@/lib/utils";
 
 const logoFits = {
   cafe: {
-    frame: "aspect-[6/5] w-20 md:w-28",
+    frame: "aspect-[6/5]",
     image: "left-1/2 w-[360%]",
   },
   wordmark: {
-    frame: "aspect-[3/1] w-28 md:w-40",
+    frame: "aspect-[3/1]",
     image: "left-1/2 w-full",
   },
   oswal: {
-    frame: "aspect-[3/2] w-24 md:w-36",
+    frame: "aspect-[3/2]",
     image: "left-[44%] w-[125%]",
   },
   kothari: {
-    frame: "aspect-[3/2] w-24 md:w-32",
+    frame: "aspect-[3/2]",
+    image: "left-1/2 w-full",
+  },
+  bsh: {
+    frame: "aspect-[2/1]",
+    image: "left-1/2 w-[120%]",
+  },
+  prestige: {
+    frame: "aspect-[9/5]",
+    image: "left-1/2 w-full",
+  },
+  garden: {
+    frame: "aspect-[16/9]",
     image: "left-1/2 w-full",
   },
 };
 
-type Logo = { src: string; alt: string; fit?: keyof typeof logoFits };
+type Logo = { src: string; alt: string; fit: keyof typeof logoFits };
 
 type LogoCloudProps = ComponentProps<"ul"> & {
   logos: Logo[];
@@ -32,7 +44,7 @@ export function LogoCloud({ logos, className, ...props }: LogoCloudProps) {
     <ul
       role="list"
       className={cn(
-        "grid grid-cols-2 border-l border-t border-slate-200 md:grid-cols-4",
+        "grid auto-rows-fr grid-cols-2 border-l border-t border-slate-200 md:grid-cols-4",
         className,
       )}
       {...props}
@@ -41,15 +53,14 @@ export function LogoCloud({ logos, className, ...props }: LogoCloudProps) {
         <li
           key={logo.src}
           className={cn(
-            "relative flex min-h-24 min-w-0 items-center justify-center border-b border-r border-slate-200 bg-white px-4 py-6 md:min-h-32 md:px-8",
+            "relative flex min-h-24 min-w-0 items-center justify-center border-b border-r border-slate-200 bg-white px-3 py-4 md:min-h-32 md:px-6 md:py-6",
             index % 2 === Math.floor(index / 2) % 2 && "bg-slate-50",
             index % 2 === Math.floor(index / 4) % 2 ? "md:bg-slate-50" : "md:bg-white",
           )}
         >
           <span className={cn(
-            "flex min-w-0 max-w-full items-center justify-center",
-            logo.fit && "relative overflow-hidden",
-            logo.fit && logoFits[logo.fit].frame,
+            "relative flex w-full min-w-0 max-w-28 items-center justify-center overflow-hidden md:max-w-36",
+            logoFits[logo.fit].frame,
           )}>
             <img
               src={logo.src}
@@ -57,10 +68,8 @@ export function LogoCloud({ logos, className, ...props }: LogoCloudProps) {
               loading="lazy"
               decoding="async"
               className={cn(
-                "block select-none object-contain",
-                logo.fit
-                  ? cn("absolute top-1/2 h-auto max-w-none -translate-x-1/2 -translate-y-1/2", logoFits[logo.fit].image)
-                  : "h-12 w-auto max-w-full md:h-16",
+                "absolute top-1/2 block h-auto max-w-none -translate-x-1/2 -translate-y-1/2 select-none object-contain",
+                logoFits[logo.fit].image,
               )}
             />
           </span>

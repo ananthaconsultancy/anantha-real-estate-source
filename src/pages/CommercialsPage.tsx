@@ -10,12 +10,12 @@ import { usePublicProperties } from "@/hooks/usePublicProperties";
 import { stockImages } from "@/data/stockImages";
 
 const expansionBrands = [
-  ["bsh.svg", "BSH Home Appliances"],
+  ["bsh.svg", "BSH Home Appliances", "bsh"],
   ["lenskart.png", "Lenskart", "wordmark"],
   ["franchise-india.jpg", "Franchise India", "wordmark"],
-  ["prestige.png", "Prestige Home Appliances"],
+  ["prestige.png", "Prestige Home Appliances", "prestige"],
   ["kothari.png", "Kothari Jewellers", "kothari"],
-  ["garden-vareli.jpg", "Garden Vareli"],
+  ["garden-vareli.jpg", "Garden Vareli", "garden"],
   ["three-oclock.png", "Three O’Clock Café", "cafe"],
   ["oswal-chemicals.png", "Oswal Chemicals", "oswal"],
 ] as const;
