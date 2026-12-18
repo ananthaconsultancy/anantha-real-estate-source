@@ -1,6 +1,7 @@
 import { useEffect, useState, type FC } from "react";
 import { Building, Key, FileText, PiggyBank, Search, Briefcase, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ScrollGradientReveal from "@/components/ui/scroll-gradient-reveal";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.png";
 
@@ -94,7 +95,8 @@ function ServiceWheel() {
 }
 
 const Services: FC<ServicesProps> = ({ showSmallIntro = true, showCTA = true }) => (
-  <section id="services" aria-labelledby="services-title" className="section-rule bg-[#faf9f6] py-16 md:py-24">
+  <section id="services" aria-labelledby="services-title" className="section-rule relative isolate bg-[#faf9f6] py-16 md:py-24">
+    <ScrollGradientReveal />
     <div className="container mx-auto px-4">
       <div className="mx-auto max-w-4xl text-center">
         <h2 id="services-title" className="font-display text-4xl font-semibold leading-tight tracking-tight text-foreground md:text-6xl">
