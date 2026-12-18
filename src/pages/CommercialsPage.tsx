@@ -55,7 +55,11 @@ const CommercialsPage = () => {
         </h2>
         <LogoCloud
           className="mx-auto max-w-5xl"
-          logos={expansionBrands.map(([file, name]) => ({ src: `/expansion-logos/${file}`, alt: name }))}
+          logos={expansionBrands.map(([file, name]) => ({
+            src: `/expansion-logos/${file}`,
+            alt: name,
+            cropPadding: file === "three-oclock.png",
+          }))}
         />
       </div>
     </section>

@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { PlusIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type Logo = { src: string; alt: string };
+type Logo = { src: string; alt: string; cropPadding?: boolean };
 
 type LogoCloudProps = ComponentProps<"ul"> & {
   logos: Logo[];
@@ -27,13 +27,23 @@ export function LogoCloud({ logos, className, ...props }: LogoCloudProps) {
             index % 2 === Math.floor(index / 4) % 2 ? "md:bg-slate-50" : "md:bg-white",
           )}
         >
-          <img
-            src={logo.src}
-            alt={logo.alt}
-            loading="lazy"
-            decoding="async"
-            className="block h-12 w-auto max-w-full select-none object-contain md:h-16"
-          />
+          <span className={cn(
+            "flex min-w-0 max-w-full items-center justify-center",
+            logo.cropPadding && "relative aspect-[6/5] w-20 overflow-hidden md:w-28",
+          )}>
+            <img
+              src={logo.src}
+              alt={logo.alt}
+              loading="lazy"
+              decoding="async"
+              className={cn(
+                "block select-none object-contain",
+                logo.cropPadding
+                  ? "absolute left-1/2 top-1/2 h-auto w-[360%] max-w-none -translate-x-1/2 -translate-y-1/2"
+                  : "h-12 w-auto max-w-full md:h-16",
+              )}
+            />
+          </span>
           {index < logos.length - 2 && index % 2 === 0 && (
             <PlusIcon
               aria-hidden="true"
