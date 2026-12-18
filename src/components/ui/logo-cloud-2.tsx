@@ -15,6 +15,10 @@ const logoFits = {
     frame: "aspect-[3/2] w-24 md:w-36",
     image: "left-[44%] w-[125%]",
   },
+  kothari: {
+    frame: "aspect-[3/2] w-24 md:w-32",
+    image: "left-1/2 w-full",
+  },
 };
 
 type Logo = { src: string; alt: string; fit?: keyof typeof logoFits };

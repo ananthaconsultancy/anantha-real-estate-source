@@ -14,7 +14,7 @@ const expansionBrands = [
   ["lenskart.png", "Lenskart", "wordmark"],
   ["franchise-india.jpg", "Franchise India", "wordmark"],
   ["prestige.png", "Prestige Home Appliances"],
-  ["kothari.png", "Kothari Jewellers"],
+  ["kothari.png", "Kothari Jewellers", "kothari"],
   ["garden-vareli.jpg", "Garden Vareli"],
   ["three-oclock.png", "Three O’Clock Café", "cafe"],
   ["oswal-chemicals.png", "Oswal Chemicals", "oswal"],
