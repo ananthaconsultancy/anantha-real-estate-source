@@ -53,7 +53,7 @@ const CommercialsPage = () => {
       title="Brands That Choose Anantha Commercials for Business Expansion"
       logos={expansionBrands.map(([file, name]) => ({
         id: file,
-        icon: <img src={`/expansion-logos/${file}`} alt={name} loading="lazy" decoding="async" className="h-full w-full object-contain" />,
+        icon: <img src={`/expansion-logos/${file}`} alt={name} loading="lazy" decoding="async" className="block h-12 w-auto max-w-full object-contain" />,
       }))}
     />
     <section aria-labelledby="commercial-faq" className="container mx-auto px-4 pb-16 md:pb-24">

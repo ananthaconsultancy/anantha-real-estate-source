@@ -38,7 +38,7 @@ export default function LogoCloudSwap({ logos, title, subtitle, className }: Log
             style={{ "--logo-delay": `${index * 110}ms` } as CSSProperties}
             className="grid min-h-20 w-[28%] max-w-36 place-items-center rounded-xl border border-slate-200 px-3 py-4 sm:w-32"
           >
-            <span className="logo-cloud__mark grid h-12 w-full place-items-center">{logo.icon}</span>
+            <span className="logo-cloud__mark flex h-12 w-full min-w-0 items-center justify-center">{logo.icon}</span>
           </li>
         ))}
       </ul>
