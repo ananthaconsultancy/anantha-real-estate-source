@@ -17,16 +17,17 @@ function CompanyLogo({ name, logo }: (typeof companies)[number]) {
 
   return (
     <li className="expansion-logos__card rounded-xl border border-slate-200 bg-white px-4 py-3">
-      {!imageFailed && (
+      {imageFailed ? (
+        <span className="sr-only">{name}</span>
+      ) : (
         <img
           src={`/expansion-logos/${logo}`}
-          alt=""
+          alt={name}
           className="h-14 w-full object-contain"
           decoding="async"
           onError={() => setImageFailed(true)}
         />
       )}
-      <span className="text-center text-xs font-semibold text-[#151a3d]">{name}</span>
     </li>
   );
 }
