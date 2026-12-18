@@ -1,0 +1,52 @@
+.expansion-logos__track {
+  display: flex;
+  width: max-content;
+  animation: expansion-logos-scroll 38s linear infinite;
+}
+
+.expansion-logos__track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.expansion-logos__group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1rem;
+  padding-inline-end: 1rem;
+}
+
+.expansion-logos__card {
+  display: grid;
+  width: 10rem;
+  min-height: 5.5rem;
+  place-items: center;
+}
+
+@keyframes expansion-logos-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expansion-logos__track {
+    width: 100%;
+    animation: none;
+  }
+
+  .expansion-logos__group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+    width: 100%;
+    padding-inline-end: 0;
+  }
+
+  .expansion-logos__card {
+    width: 100%;
+  }
+
+  .expansion-logos__copy,
+  .expansion-logos__toggle {
+    display: none;
+  }
+}
