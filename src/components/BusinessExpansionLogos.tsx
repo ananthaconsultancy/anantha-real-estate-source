@@ -39,7 +39,7 @@ export default function BusinessExpansionLogos() {
     <section aria-labelledby="expansion-logos-title" className="border-y border-slate-200 bg-[#f8faff] py-12 md:py-16">
       <div className="container mx-auto px-4">
         <h2 id="expansion-logos-title" className="mb-6 text-3xl font-black tracking-tight text-[#151a3d] md:text-4xl">
-          Brands That Trust Us
+          Brands That Choose Anantha Commercials for Business Expansion
         </h2>
         <div className="expansion-logos__viewport mx-auto max-w-6xl overflow-hidden">
           <div id="expansion-logos-track" className="expansion-logos__track" data-paused={paused}>
@@ -53,7 +53,7 @@ export default function BusinessExpansionLogos() {
         </div>
         <button
           type="button"
-          className="expansion-logos__toggle ml-auto mt-3 grid h-11 w-11 place-items-center rounded-full border border-slate-300 bg-white text-[#4324a5] hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4324a5]"
+          className="expansion-logos__toggle mx-auto mt-3 grid h-11 w-11 place-items-center rounded-full border border-slate-300 bg-white text-[#4324a5] hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4324a5]"
           aria-controls="expansion-logos-track"
           aria-label={paused ? "Resume scrolling" : "Pause scrolling"}
           onClick={() => setPaused((value) => !value)}
