@@ -116,3 +116,19 @@
 a[href="/admin/gbp"] {
   display: none;
 }
+/* Let the public backdrop show through page shells and light, full-width panels.
+   Cards, forms, and dark or image-backed sections keep their own surfaces. */
+.public-site-background > .min-h-screen {
+  background-color: transparent;
+}
+
+.public-site-background main > section:not(#services):is(
+  .bg-white,
+  .bg-background,
+  .bg-secondary,
+  [class~="bg-[#f4f4f2]"],
+  [class~="bg-[#f8faff]"],
+  [class~="bg-[#fbfcff]"]
+) {
+  background-color: rgb(255 255 255 / 0.54);
+}

@@ -30,6 +30,7 @@ const LegalPage = lazy(() => import("./pages/LegalPage"));
 import AnalyticsPageView from "./components/AnalyticsPageView";
 import { LeadEnquiryProvider } from "./components/LeadEnquiry";
 import CentralWorldOpeningPopup from "./components/CentralWorldOpeningPopup";
+import ScrollGradientReveal from "./components/ui/scroll-gradient-reveal";
 
 const queryClient = new QueryClient();
 
@@ -52,26 +53,29 @@ const App = () => {
             <ScrollToTop />
             <AnalyticsPageView />
             <CentralWorldOpeningPopup />
-            <Suspense fallback={<main className="grid min-h-[50vh] place-items-center text-sm text-slate-500">Loading…</main>}>
-              <Routes>
-                <Route path="/" element={<HomePageV2 />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/services" element={<ServicesPage />} />
-                <Route path="/portfolio" element={<PortfolioPage />} />
-                <Route path="/projects" element={<ProjectsPage />} />
-                <Route path="/commercials" element={<CommercialsPage />} />
-                <Route path="/project/:slug" element={<ProjectPage />} />
-                <Route path="/properties" element={<PropertiesPage />} />
-                <Route path="/properties/:category" element={<PropertyCategoryPage />} />
-                <Route path="/property/:slug" element={<PropertyPage />} />
-                <Route path="/property-intelligence" element={<PropertyIntelligencePage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/property-consultation" element={<PropertyConsultationPage />} />
-                <Route path="/centralworld" element={<CentralWorld />} />
-                <Route path="/:slug" element={<LegalPage />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
+            <div className="public-site-background relative isolate min-h-screen bg-[#f7faff]">
+              <ScrollGradientReveal page />
+              <Suspense fallback={<main className="grid min-h-[50vh] place-items-center text-sm text-slate-500">Loading…</main>}>
+                <Routes>
+                  <Route path="/" element={<HomePageV2 />} />
+                  <Route path="/about" element={<AboutPage />} />
+                  <Route path="/services" element={<ServicesPage />} />
+                  <Route path="/portfolio" element={<PortfolioPage />} />
+                  <Route path="/projects" element={<ProjectsPage />} />
+                  <Route path="/commercials" element={<CommercialsPage />} />
+                  <Route path="/project/:slug" element={<ProjectPage />} />
+                  <Route path="/properties" element={<PropertiesPage />} />
+                  <Route path="/properties/:category" element={<PropertyCategoryPage />} />
+                  <Route path="/property/:slug" element={<PropertyPage />} />
+                  <Route path="/property-intelligence" element={<PropertyIntelligencePage />} />
+                  <Route path="/contact" element={<ContactPage />} />
+                  <Route path="/property-consultation" element={<PropertyConsultationPage />} />
+                  <Route path="/centralworld" element={<CentralWorld />} />
+                  <Route path="/:slug" element={<LegalPage />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </div>
           </LeadEnquiryProvider>
         </BrowserRouter>
       </TooltipProvider>

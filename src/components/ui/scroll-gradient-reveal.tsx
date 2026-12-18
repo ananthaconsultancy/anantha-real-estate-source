@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 /** Scroll-reveal backdrop adapted from Cycloto's supplied rising-hill design. */
-export default function ScrollGradientReveal() {
+export default function ScrollGradientReveal({ page = false }: { page?: boolean }) {
   const backdropRef = useRef<HTMLDivElement>(null);
   const hillRef = useRef<HTMLDivElement>(null);
 
@@ -17,7 +17,8 @@ export default function ScrollGradientReveal() {
       frame = 0;
       const top = backdrop.getBoundingClientRect().top;
       const viewport = window.innerHeight;
-      const progress = Math.max(0, Math.min(1, (viewport * 0.88 - top) / (viewport * 1.16)));
+      const position = page ? 0.45 + window.scrollY / (viewport * 1.1) : (viewport * 0.88 - top) / (viewport * 1.16);
+      const progress = Math.max(0, Math.min(1, position));
       const rise = progress * progress * (3 - 2 * progress);
       hill.style.setProperty("--hill-offset", `${100 - rise * 124}%`);
     };
@@ -47,10 +48,14 @@ export default function ScrollGradientReveal() {
       window.removeEventListener("resize", queueRender);
       reducedMotion.removeEventListener("change", syncPreference);
     };
-  }, []);
+  }, [page]);
 
   return (
-    <div ref={backdropRef} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div
+      ref={backdropRef}
+      aria-hidden="true"
+      className={`pointer-events-none inset-0 -z-10 overflow-hidden ${page ? "fixed" : "absolute"}`}
+    >
       <div
         ref={hillRef}
         className="absolute left-1/2 top-0 h-[145%] w-[158%] rounded-t-[50%_28%] blur-[clamp(12px,2vw,30px)]"

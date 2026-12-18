@@ -24,9 +24,7 @@ const ContactPage = () => {
           title="Start with a conversation. We’ll help you plan the next step."
           description="Talk to our Nellore team about a property requirement, project, investment opportunity, commercial space or consultation."
         />
-        <div className="bg-gradient-to-b from-white to-[#f7f9ff]">
-          <Contact key={project?.slug || "general"} projectName={project?.name} />
-        </div>
+        <Contact key={project?.slug || "general"} projectName={project?.name} />
       </main>
       <Footer />
     </div>
