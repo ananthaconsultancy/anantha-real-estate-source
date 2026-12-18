@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
-import LogoCloudSwap from "@/components/ui/logo-clouds";
+import { LogoCloud } from "@/components/ui/logo-cloud-2";
 import commercials from "@/data/commercials.json";
 import PropertyListingCard from "@/components/PropertyListingCard";
 import { usePublicProperties } from "@/hooks/usePublicProperties";
@@ -48,14 +48,17 @@ const CommercialsPage = () => {
     </section>
     <section id="opportunities" className="border-y border-slate-200 bg-[#f4f4f2] py-16 md:py-24"><div className="container mx-auto px-4"><p className="text-xs font-semibold uppercase tracking-[.2em] text-slate-500">Featured opportunities</p><div className="mt-3 flex items-end justify-between gap-6"><h2 className="font-display text-4xl font-semibold md:text-5xl">Commercial inventory.</h2><Link to="/properties/commercial" className="hidden items-center gap-2 text-sm font-semibold md:inline-flex">View all property <ArrowRight size={16}/></Link></div>{loading ? <p className="mt-9 border border-slate-200 bg-white p-8 text-slate-600">Loading available property…</p> : error ? <p className="mt-9 border border-slate-200 bg-white p-8 text-slate-600">{error}</p> : opportunities.length ? <div className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{opportunities.slice(0, 3).map((property) => <PropertyListingCard key={property.slug} property={property}/>)}</div> : <div className="mt-9 border border-slate-200 bg-white p-8"><h3 className="font-display text-2xl font-semibold">Tell us what you need.</h3><p className="mt-3 max-w-xl text-slate-600">Public commercial listings are limited at the moment. Share your location and space requirement and the team can guide your next step.</p><Link to="/contact?project=commercial-requirement" className="mt-6 inline-flex items-center gap-2 bg-slate-950 px-5 py-3 text-sm font-semibold text-white">Discuss a requirement <ArrowRight size={16}/></Link></div>}</div></section>
     <section className="container mx-auto grid gap-8 px-4 py-16 md:grid-cols-2 md:py-24"><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-slate-500">For every side of the transaction</p><h2 className="mt-3 font-display text-4xl font-semibold">Commercial guidance that starts with the decision.</h2></div><div className="grid gap-4"><article className="border-t border-slate-300 pt-4"><h3 className="font-semibold">For businesses</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">Shortlist locations and formats around the way your business operates.</p></article><article className="border-t border-slate-300 pt-4"><h3 className="font-semibold">For owners and developers</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">Present a commercial opportunity with a clear enquiry path and local support.</p></article><article className="border-t border-slate-300 pt-4"><h3 className="font-semibold">For investors</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">Discuss property requirements and verification steps before moving forward.</p></article></div></section>
-    <LogoCloudSwap
-      className="mb-16 border-y border-slate-200 md:mb-24"
-      title="Brands That Choose Anantha Commercials for Business Expansion"
-      logos={expansionBrands.map(([file, name]) => ({
-        id: file,
-        icon: <img src={`/expansion-logos/${file}`} alt={name} loading="lazy" decoding="async" className="block h-12 w-auto max-w-full object-contain" />,
-      }))}
-    />
+    <section aria-labelledby="commercial-brands" className="mb-16 border-y border-slate-200 bg-white py-12 md:mb-24 md:py-16">
+      <div className="container mx-auto px-4">
+        <h2 id="commercial-brands" className="mx-auto mb-8 max-w-3xl text-center font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+          Brands That Choose Anantha Commercials for Business Expansion
+        </h2>
+        <LogoCloud
+          className="mx-auto max-w-5xl"
+          logos={expansionBrands.map(([file, name]) => ({ src: `/expansion-logos/${file}`, alt: name }))}
+        />
+      </div>
+    </section>
     <section aria-labelledby="commercial-faq" className="container mx-auto px-4 pb-16 md:pb-24">
       <h2 id="commercial-faq" className="font-display text-4xl font-semibold">Commercial property FAQs</h2>
       <div className="mt-6 max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
