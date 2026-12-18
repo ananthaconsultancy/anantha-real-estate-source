@@ -56,7 +56,7 @@ export default function ScrollGradientReveal() {
         className="absolute left-1/2 top-0 h-[145%] w-[158%] rounded-t-[50%_28%] blur-[clamp(12px,2vw,30px)]"
         style={{
           transform: "translate3d(-50%, var(--hill-offset, 100%), 0)",
-          background: "linear-gradient(180deg, hsl(var(--accent) / 0.28), hsl(var(--primary) / 0.17) 16%, hsl(var(--primary) / 0.09) 48%, hsl(var(--accent) / 0.08) 100%)",
+          background: "linear-gradient(180deg, #01aeff52, #0082dc40 16%, #40489525 47%, #7a6cce30 100%)",
         }}
       />
     </div>
