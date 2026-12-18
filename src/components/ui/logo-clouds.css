@@ -1,0 +1,31 @@
+.logo-cloud__mark {
+  animation: logo-cloud-wipe 4s var(--logo-delay) infinite;
+}
+
+.logo-cloud__list[data-paused="true"] .logo-cloud__mark {
+  animation: none;
+}
+
+@keyframes logo-cloud-wipe {
+  0%, 23%, 100% {
+    clip-path: inset(0 0 0 0);
+    filter: blur(0);
+    opacity: 1;
+  }
+
+  9% {
+    clip-path: inset(0 100% 0 0);
+    filter: blur(8px);
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-cloud__mark {
+    animation: none;
+  }
+
+  .logo-cloud__toggle {
+    display: none;
+  }
+}
