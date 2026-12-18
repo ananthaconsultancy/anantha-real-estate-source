@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Pause, Play } from "lucide-react";
 import "./BusinessExpansionLogos.css";
 
 const companies = [
@@ -16,17 +17,16 @@ function CompanyLogo({ name, logo }: (typeof companies)[number]) {
 
   return (
     <li className="expansion-logos__card rounded-xl border border-slate-200 bg-white px-4 py-3">
-      {imageFailed ? (
-        <span className="text-center text-sm font-semibold text-[#151a3d]">{name}</span>
-      ) : (
+      {!imageFailed && (
         <img
           src={`/expansion-logos/${logo}`}
-          alt={name}
+          alt=""
           className="h-14 w-full object-contain"
           decoding="async"
           onError={() => setImageFailed(true)}
         />
       )}
+      <span className="text-center text-xs font-semibold text-[#151a3d]">{name}</span>
     </li>
   );
 }
@@ -37,19 +37,9 @@ export default function BusinessExpansionLogos() {
   return (
     <section aria-labelledby="expansion-logos-title" className="border-y border-slate-200 bg-[#f8faff] py-12 md:py-16">
       <div className="container mx-auto px-4">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h2 id="expansion-logos-title" className="text-3xl font-black tracking-tight text-[#151a3d] md:text-4xl">
-            Trusted by Businesses for Expansion
-          </h2>
-          <button
-            type="button"
-            className="expansion-logos__toggle rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#4324a5] hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4324a5]"
-            aria-controls="expansion-logos-track"
-            onClick={() => setPaused(!paused)}
-          >
-            {paused ? "Resume scrolling" : "Pause scrolling"}
-          </button>
-        </div>
+        <h2 id="expansion-logos-title" className="mb-6 text-3xl font-black tracking-tight text-[#151a3d] md:text-4xl">
+          Brands That Trust Us
+        </h2>
         <div className="expansion-logos__viewport mx-auto max-w-6xl overflow-hidden">
           <div id="expansion-logos-track" className="expansion-logos__track" data-paused={paused}>
             <ul className="expansion-logos__group" role="list">
@@ -60,6 +50,15 @@ export default function BusinessExpansionLogos() {
             </ul>
           </div>
         </div>
+        <button
+          type="button"
+          className="expansion-logos__toggle ml-auto mt-3 grid h-11 w-11 place-items-center rounded-full border border-slate-300 bg-white text-[#4324a5] hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4324a5]"
+          aria-controls="expansion-logos-track"
+          aria-label={paused ? "Resume scrolling" : "Pause scrolling"}
+          onClick={() => setPaused((value) => !value)}
+        >
+          {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+        </button>
       </div>
     </section>
   );

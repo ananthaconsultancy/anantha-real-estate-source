@@ -18,7 +18,9 @@
 .expansion-logos__card {
   display: grid;
   width: 10rem;
-  min-height: 5.5rem;
+  min-height: 7rem;
+  align-content: center;
+  gap: 0.5rem;
   place-items: center;
 }
 
